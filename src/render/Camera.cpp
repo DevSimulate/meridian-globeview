@@ -5,6 +5,10 @@
 
 namespace gv {
 
+namespace {
+constexpr double kDegToRad = M_PI / 180.0;
+}
+
 void Camera::setViewport(int width, int height) {
   width_ = width;
   height_ = height;
@@ -27,11 +31,16 @@ void Camera::applyDragRotation(double deltaXDeg, double deltaYDeg) {
 void Camera::recomputeEye() {
   centerWorld_ = latLngToWorld(target_);
 
+  // Convert yaw/pitch from degrees to radians before using them in
+  // trig functions (std::sin / std::cos expect radians, not degrees).
+  const double yawRad   = yawDeg_   * kDegToRad;
+  const double pitchRad = pitchDeg_ * kDegToRad;
+
   // Place the eye on an orbit around the target using the current yaw and pitch.
-  double cy = std::cos(yawDeg_);
-  double sy = std::sin(yawDeg_);
-  double cp = std::cos(pitchDeg_);
-  double sp = std::sin(pitchDeg_);
+  double cy = std::cos(yawRad);
+  double sy = std::sin(yawRad);
+  double cp = std::cos(pitchRad);
+  double sp = std::sin(pitchRad);
 
   Vec3d dir{ cp * sy, sp, cp * cy };
   eye_ = { centerWorld_.x + dir.x * distance_,
