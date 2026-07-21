@@ -13,7 +13,7 @@ GLuint uploadTileTexture(const DecodedImage& img) {
   // linearised automatically on sample.
   glTexImage2D(GL_TEXTURE_2D, 0, GL_SRGB8_ALPHA8,
                img.width, img.height, 0,
-               GL_RGBA, GL_UNSIGNED_BYTE, img.pixels.data());
+               GL_BGRA, GL_UNSIGNED_BYTE, img.pixels.data());
 
   glBindTexture(GL_TEXTURE_2D, 0);
   return tex;
