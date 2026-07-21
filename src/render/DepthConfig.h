@@ -7,7 +7,7 @@
 namespace gv {
 
 // Visible range, in metres: from right in front of the camera to the horizon.
-constexpr float kNearPlane = 0.1f;
+constexpr float kNearPlane = 100.0f;
 constexpr float kFarPlane  = 2000000.0f;
 
 // Standard perspective projection into the default GL clip space (depth -1..1).
