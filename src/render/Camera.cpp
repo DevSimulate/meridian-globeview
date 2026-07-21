@@ -27,11 +27,14 @@ void Camera::applyDragRotation(double deltaXDeg, double deltaYDeg) {
 void Camera::recomputeEye() {
   centerWorld_ = latLngToWorld(target_);
 
+  const double yawRad   = radians(yawDeg_);
+  const double pitchRad = radians(pitchDeg_);
+
   // Place the eye on an orbit around the target using the current yaw and pitch.
-  double cy = std::cos(yawDeg_);
-  double sy = std::sin(yawDeg_);
-  double cp = std::cos(pitchDeg_);
-  double sp = std::sin(pitchDeg_);
+  double cy = std::cos(yawRad);
+  double sy = std::sin(yawRad);
+  double cp = std::cos(pitchRad);
+  double sp = std::sin(pitchRad);
 
   Vec3d dir{ cp * sy, sp, cp * cy };
   eye_ = { centerWorld_.x + dir.x * distance_,
