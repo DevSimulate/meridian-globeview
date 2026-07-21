@@ -22,7 +22,13 @@ public:
   using HeightFn = std::function<double(const LatLng&)>;
 
   // gridResolution = number of cells per edge, chosen from the tile's LOD.
-  TerrainMeshData buildMesh(const BBox& area, int gridResolution, const HeightFn& height) const;
+  // skirtDepthMeters semantics:
+  //   > 0 : explicit depth in metres
+  //   = 0 : disable skirts
+  //   < 0 : auto depth from tile sample spacing
+  TerrainMeshData buildMesh(const BBox& area, int gridResolution,
+                            const HeightFn& height,
+                            float skirtDepthMeters = -1.0f) const;
 };
 
 } // namespace gv
